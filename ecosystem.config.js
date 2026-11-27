@@ -12,6 +12,10 @@ module.exports = {
                 SIYUAN_ACCESS_AUTH_CODE_BYPASS: 'true',
                 // 用户数据根目录 - 每个用户的工作空间将在此目录下创建
                 SIYUAN_USER_DATA_ROOT: '/root/code/MindOcean/user-data/notes',
+                // JWT secret: 从外部环境继承，不写入仓库。
+                // 启动前需在 shell 中 export SIYUAN_JWT_SECRET=<value>，
+                // 或在 pm2 保存环境时提供（pm2 start --update-env）。
+                SIYUAN_JWT_SECRET: process.env.SIYUAN_JWT_SECRET,
                 // AI 配置 - 可以根据需要设置
                 // OPENAI_API_KEY: 'your-api-key',
                 // SIYUAN_LLM_PROVIDER: 'openai',

@@ -17,7 +17,7 @@ import (
 )
 
 // ASR 配置
-var asrEndpoint = "ws://jason.cheman.top:10096/"
+var asrEndpoint = "ws://127.0.0.1:10096/"
 
 var (
 	asrWriteTimeout  = 30 * time.Second
@@ -25,11 +25,12 @@ var (
 )
 
 // LLM 配置
-var llmEndpoint = "http://jason.cheman.top:8001/v1"
-var llmAPIKey = "vllm-token"
-var llmModelName = "tclf90/Qwen3-32B-GPTQ-Int4"
-var llmTemperature = 0.3
-var llmMaxTokens = 200
+// LLM 配置（兜底值，正常情况由 default-models.json 的 builtin_free_meeting 覆盖）
+var llmEndpoint = "https://api.commandcode.ai/provider/v1"
+var llmAPIKey = os.Getenv("COMMANDCODE_API_KEY") // 云端 key 只走环境变量，不写进仓库
+var llmModelName = "deepseek/deepseek-v4.1-flash"
+var llmTemperature = 0.6
+var llmMaxTokens = 4000
 
 // LLM 配置文件路径
 var llmConfigPath = "/root/code/unified-settings-service/config/default-models.json"
